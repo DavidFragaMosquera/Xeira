@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/calcular", "destination": "https://calculadora-plegado.vercel.app/api/calcular" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

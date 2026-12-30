@@ -1,0 +1,268 @@
+.mes { --guide: #e8f0fc; }
+.mes[data-theme='oscuro'] { --guide: #172536; }
+.mes .calc-open { display: grid; place-items: center; }
+/* En el móvil la cabecera se aprieta para que la calculadora no cree otra fila */
+.mes .tag-short { display: none; }
+@media (max-width: 440px) { .mes .tag-full { display: none; } .mes .tag-short { display: inline; } .mes header { column-gap: 8px; } }
+.mes .help { width: 48px; min-height: 48px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); font-size: 21px; font-weight: 700; }
+.mes .tour { position: relative; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; flex: none; padding: 16px 20px; border-radius: 12px; background: var(--green); color: var(--card); }
+.mes .tour :focus-visible { outline-color: var(--card); }
+.mes .tour .btn.solid { background: var(--card); color: var(--ink); }
+.mes .tour .btn.ghost { border-color: currentColor; }
+.mes .tour.flash { animation: tour-flash .5s 2; }
+@keyframes tour-flash { 50% { filter: brightness(.9) saturate(1.8); } }
+.mes .tour-count { flex: none; font-size: 18px; font-weight: 600; }
+.mes .tour-count b { font-size: 44px; line-height: 1; }
+.mes .tour-text { flex: 1 1 320px; min-width: 0; font-size: 17px; }
+.mes .tour-text strong { display: block; margin-bottom: 2px; font-size: 24px; line-height: 1.15; }
+.mes .tour-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mes .tour-track { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 28px; width: 100%; margin-top: 4px; }
+.mes .tour-phases { display: flex; flex: 1 1 300px; gap: 12px; }
+.mes .tour-phase { flex-basis: 0; min-width: max-content; font-size: 15px; font-weight: 500; }
+.mes .tour-phase[data-s='now'], .mes .tour-phase[data-s='done'] { font-weight: 700; }
+.mes .tour-phase div { display: flex; gap: 3px; margin-top: 4px; }
+.mes .tour-phase i { flex: 1 1 0; height: 8px; border-radius: 3px; background: currentColor; opacity: .3; transition: opacity .3s; }
+.mes .tour-phase i[data-s='done'] { opacity: 1; }
+.mes .tour-phase i[data-s='now'] { opacity: 1; animation: tour-now 1.3s infinite; }
+@keyframes tour-now { 50% { opacity: .45; } }
+@keyframes tour-pop { 40% { transform: scale(1.35); } }
+.mes [data-tour-on='tap'] { outline: 4px solid var(--green) !important; outline-offset: 3px; animation: tour-pulse 1.3s infinite; }
+.mes [data-tour-on='look'] { outline: 3px dashed var(--green); outline-offset: -3px; border-radius: 12px; }
+@keyframes tour-pulse { 50% { outline-color: transparent; } }
+/* La guía queda por encima de las ventanas, y estas empiezan debajo */
+.mes[data-tour-active] .modal-back { top: var(--tour-h, 0); }
+.mes [data-tour] { scroll-margin-top: var(--tour-h, 0px); }
+@media (max-width: 900px) { .mes .tour { position: sticky; top: 0; } }
+@media (max-width: 620px) {
+  .mes .tour { gap: 6px 12px; padding: 10px 12px; }
+  .mes .tour-count { font-size: 15px; }
+  .mes .tour-count b { font-size: 30px; }
+  .mes .tour-track { gap: 6px 16px; margin-top: 0; }
+  .mes .tour-phases { gap: 5px; }
+  .mes .tour-phase { font-size: 12px; }
+  .mes .tour-check { display: none; }
+  .mes .tour-phase i { height: 6px; }
+  .mes .tour-text { flex-basis: 70%; font-size: 15px; }
+  .mes .tour-text strong { font-size: 19px; }
+  .mes .tour-actions { width: 100%; }
+  .mes .tour-actions .btn { min-height: 44px; padding: 0 12px; }
+  .mes .tour-actions .linklike { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .mes [data-tour-on='tap'], .mes .tour.flash, .mes .tour-phase i[data-s='now'] { animation: none; } }
+
+/* Portada */
+.mes .brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 700; }
+.mes .logo { flex: none; }
+.mes.landing { overflow: auto; padding: 0; }
+.mes .home, .mes .wiki { width: 100%; margin: auto; padding: 28px 32px; }
+.mes .home { display: grid; grid-template-columns: minmax(300px, 5fr) minmax(0, 9fr); grid-template-areas: 'brand brand' 'text cell' 'choices cell'; grid-template-rows: auto 1fr auto; gap: 26px 40px; max-width: 1420px; }
+.mes .home-brand { grid-area: brand; display: flex; align-items: center; gap: 12px; color: var(--sub); }
+.mes .home-brand b { margin-right: 8px; color: var(--ink); font-size: 26px; letter-spacing: -.01em; }
+.mes .home-brand p > b { display: block; line-height: 1.1; }
+.mes .home-brand p > span { display: block; margin-top: 3px; padding-left: 30px; font-size: 14px; line-height: 1.35; }
+.mes .home-brand .tall-sh { display: inline-block; transform: scaleY(1.35); transform-origin: 50% 60%; }
+
+.mes .home-text { grid-area: text; align-self: end; }
+.mes .home h1 { font-weight: 700; font-size: clamp(32px, 3.7vw, 54px); line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
+.mes .home h1 em { display: block; font-style: normal; color: var(--green); }
+.mes .home h1:focus, .mes .wiki h1:focus, .mes .wiki h2:focus { outline: none; }
+.mes .pitch { margin-top: 16px; font-size: 20px; line-height: 1.45; color: var(--sub); text-wrap: pretty; }
+.mes .choices { grid-area: choices; display: grid; gap: 10px; align-self: start; }
+.mes .choice { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; text-align: left; border-radius: 12px; border: 1px solid var(--line); background: var(--card); transition: border-color .15s, transform .15s; }
+.mes .choice:hover { border-color: var(--ink); transform: translateY(-1px); }
+.mes .choice b { font-size: 19px; }
+.mes .choice span { color: var(--sub); }
+.mes .choice.main { background: var(--btn); border-color: var(--btn); color: var(--btnink); }
+.mes .choice.main span { color: inherit; opacity: .85; }
+
+/* La célula: siempre sobre fondo oscuro, para que se vea el haz */
+.mes .cell { --ink: #eef2f3; --sub: #a3aeb5; --blue: #5aa9ff; --orange: #ff9f4a; --green: #4fd08a; --red: #ff8379; --tone: #75828a;
+  grid-area: cell; align-self: center; margin: 0; padding: 18px 22px 20px; border-radius: 18px; background: #0f1417; color: var(--ink); overflow: hidden; }
+.mes .cell [data-tone='load'] { --tone: var(--orange); }
+.mes .cell [data-tone='cut'], .mes .cell [data-tone='done'] { --tone: var(--green); }
+.mes .cell [data-tone='stop'] { --tone: var(--red); }
+.mes .cell [data-tone='unload'] { --tone: var(--blue); }
+.mes .cell [data-tone='wait'] { --tone: #8d9aa2; }
+.mes .scene { display: block; width: 100%; height: auto; }
+.mes .scene polygon { stroke: #0f1417; stroke-width: 1; stroke-linejoin: round; }
+.mes .scene .floor { fill: #161d21; stroke: none; }
+.mes .scene .zone { fill: none; stroke: #35424a; stroke-dasharray: 6 5; }
+.mes .scene .metal .top { fill: #56646c; } .mes .scene .metal .front { fill: #35424a; } .mes .scene .metal .side { fill: #29343a; }
+.mes .scene .car-body .top { fill: #2b363c; } .mes .scene .car-body .front { fill: #3e4c54; } .mes .scene .car-body .side { fill: #2b363c; }
+.mes .scene .steel .top { fill: #b9c4ca; } .mes .scene .steel .front { fill: #8d9aa2; } .mes .scene .steel .side { fill: #75828a; }
+.mes .scene .gantry .top { fill: #e3e9ec; } .mes .scene .gantry .front { fill: #b9c4ca; } .mes .scene .gantry .side { fill: #8d9aa2; }
+.mes .scene .head .top { fill: #fff; } .mes .scene .head .front { fill: #dfe6e9; } .mes .scene .head .side { fill: #a3aeb5; }
+.mes .scene .wood .top { fill: #8b6f4e; } .mes .scene .wood .front { fill: #6d563b; } .mes .scene .wood .side { fill: #57442e; }
+.mes .scene .stacked .top { fill: #cfd8dc; } .mes .scene .stacked .front { fill: #97a4ac; } .mes .scene .stacked .side { fill: #75828a; }
+.mes .scene .screen { fill: #0f1417; stroke: #56646c; }
+.mes .scene .lamp rect { fill: var(--tone); }
+.mes .scene .car-tone { fill: var(--tone); }
+.mes .scene .car-name { fill: var(--tone); font-size: 24px; font-weight: 700; }
+.mes .scene .nest { fill: none; stroke: #84929a; stroke-width: 1; }
+.mes .scene .kerf { fill: none; stroke: #0c5a30; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.mes .scene .hole { fill: #1c2529; }
+.mes .scene .part { fill: #dfe6e9; stroke: #56646c; stroke-width: 1; }
+.mes .scene .crane path { fill: none; stroke: var(--orange); stroke-width: 3; stroke-linejoin: round; }
+.mes .scene .spark line { stroke: #fff3c4; stroke-width: 1.6; stroke-linecap: round; }
+.mes .scene .spark circle { fill: #fff; }
+.mes .scene .spark .halo { fill: url(#cell-glow); }
+.mes .scene .spark .ray { stroke: #fff; stroke-width: 2.6; }
+.mes .scene .shade { fill: #0a0e10; stroke: none; opacity: .75; }
+.mes .scene .bed .top { fill: #222c31; } .mes .scene .bed .front { fill: #29343a; } .mes .scene .bed .side { fill: #1d262b; }
+.mes .scene .progress { fill: var(--green); }
+.mes .scene .worker path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mes .scene .worker .edge path { stroke: #0f1417; } .mes .scene .worker .edge circle { fill: #0f1417; }
+.mes .scene .worker .sleeve { stroke: #3f6f9f; stroke-width: 7; } .mes .scene .worker .sleeve.back { stroke: #2f5680; }
+.mes .scene .worker .leg { stroke: #5b7084; stroke-width: 8; } .mes .scene .worker .leg.back { stroke: #465869; }
+.mes .scene .worker .boot { stroke: #b98a55; stroke-width: 5.5; }
+.mes .scene .worker .vest { stroke: #ffd23e; stroke-width: 18; }
+.mes .scene .worker .band { stroke: #f4f7f8; stroke-width: 3.6; stroke-linecap: butt; }
+.mes .scene .worker .skin { fill: #e0aa82; }
+.mes .scene .worker .cap { fill: #3f6f9f; }
+.mes .scene .worker .glasses { stroke: #12181b; stroke-width: 2.6; }
+.mes .scene .worker .tablet { fill: #eef6f8; stroke: #0f1417; stroke-width: 1.2; }
+.mes .scene .tap path { fill: #fff; }
+.mes .scene .tap text { fill: #12181b; font-size: 16px; font-weight: 700; }
+.mes .scene .pick .sheet { fill: #fff; }
+.mes .scene .pick text { fill: #12181b; font-size: 16px; font-weight: 700; }
+.mes .scene .pick .title { fill: #4a555b; font-size: 14px; font-weight: 600; }
+.mes .scene .pick .line { fill: #e7ebed; }
+.mes .scene .pick [data-on='true'] .line { fill: #12181b; }
+.mes .scene .pick [data-on='true'] text { fill: #fff; }
+.mes .scene .pick .flag { fill: #b3261e; }
+.mes .scene .pick .flag + text { fill: #fff; font-size: 13px; }
+.mes .cell-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.mes .cell-now b { font-size: 21px; color: var(--tone); }
+.mes .cell-now span { color: var(--sub); }
+.mes .cell-now button { margin-left: auto; min-height: 44px; padding: 0 4px; color: var(--sub); text-decoration: underline; text-underline-offset: 4px; }
+.mes .cell-bar { display: flex; gap: 3px; height: 16px; margin: 4px 0 12px; }
+.mes .cell-bar span { flex: 1 1 0; border-radius: 3px; background: #232d32; overflow: hidden; }
+.mes .cell-bar i { display: block; height: 100%; background: var(--tone); }
+.mes .cell dl { display: flex; gap: 8px 34px; margin: 0; }
+.mes .cell dt { color: var(--sub); font-size: 15px; }
+.mes .cell dd { margin: 0; font-size: 27px; font-weight: 700; line-height: 1.15; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mes .cell dl [data-tone='cut'] dd { color: var(--green); }
+.mes .cell dl div:last-child { margin-left: auto; text-align: right; }
+
+/* Wiki */
+.mes .wiki { display: grid; grid-template-columns: 210px minmax(0, 780px); gap: 24px 56px; justify-content: center; align-items: start; }
+.mes .wiki nav { display: block; position: sticky; top: 24px; }
+.mes .wiki nav .short { display: none; }
+.mes .wiki nav ul { margin: 14px 0 0; padding: 0; list-style: none; border-left: 1px solid var(--line); }
+.mes .wiki nav li button { width: 100%; min-height: 44px; padding: 0 14px; text-align: left; color: var(--sub); }
+.mes .wiki nav li button:hover { color: var(--ink); }
+.mes .wiki nav li button[aria-current] { color: var(--green); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.mes .wiki article { display: flex; flex-direction: column; gap: 40px; }
+.mes .wiki h1 { font-weight: 700; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+.mes .wiki h2 { margin-bottom: 8px; font-weight: 700; font-size: 24px; scroll-margin-top: 24px; }
+.mes .wiki h3 { margin-bottom: 4px; font-weight: 700; font-size: 18px; }
+.mes .wiki section p { max-width: 66ch; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+.mes .wiki section p + p { margin-top: 10px; }
+.mes .touches { margin: 14px 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.mes .touches li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4px 24px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+.mes .touches li > span > b { font-size: 21px; margin-right: 4px; white-space: nowrap; }
+.mes .keys { display: flex; flex-wrap: wrap; gap: 6px; }
+.mes .touches kbd { padding: 5px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); font-size: 15px; font-weight: 600; font-family: inherit; }
+.mes .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
+.mes .terms { margin: 0; border-top: 1px solid var(--line); }
+.mes .terms div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2px 24px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.45; }
+.mes .terms dt { font-weight: 700; }
+.mes .terms dd { margin: 0; }
+.mes .wiki blockquote { margin: 0; padding: 20px 24px; border-radius: 12px; background: var(--card); border-bottom: 3px solid var(--green); }
+.mes .wiki blockquote p { font-size: 20px; }
+.mes .wiki blockquote cite { display: block; font-style: normal; margin-top: 10px; color: var(--sub); font-weight: 600; }
+.mes .wiki .btn.tall { padding: 0 22px; }
+
+@media (max-width: 960px) {
+  /* El índice pasa a ser una fila fija arriba que se desliza sola hasta la parte que se lee */
+  .mes .wiki { display: block; max-width: 844px; }
+  .mes .wiki nav { top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; margin: -28px -32px 24px; padding: 4px 32px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .mes .wiki nav .long { display: none; }
+  .mes .wiki nav .short { display: inline; }
+  .mes .wiki nav ul { display: flex; flex: 1 1 0; min-width: 0; margin: 0 -32px 0 0; padding-right: 32px; border-left: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+  .mes .wiki nav ul::-webkit-scrollbar { display: none; }
+  .mes .wiki nav li { flex: none; }
+  .mes .wiki nav li button { white-space: nowrap; }
+  .mes .wiki h2 { scroll-margin-top: 76px; }
+  .mes .home { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'brand' 'text' 'cell' 'choices'; grid-template-rows: none; gap: 18px; max-width: 760px; padding: 20px; }
+  .mes .home h1 { font-size: clamp(30px, 6vw, 46px); }
+}
+@media (max-width: 620px) {
+  .mes .home, .mes .wiki { padding: 16px; }
+  .mes .wiki nav { margin: -16px -16px 20px; padding: 4px 16px; }
+  .mes .wiki nav ul { margin-right: -16px; padding-right: 16px; }
+  .mes .home { gap: 14px; }
+  .mes .home-brand b { font-size: 22px; }
+  .mes .home-brand p > span { padding-left: 25px; }
+
+  .mes .pitch { margin-top: 10px; font-size: 18px; }
+  .mes .cell { padding: 8px 14px 14px; margin: 0 -6px; }
+  .mes .scene .car-name { font-size: 32px; }
+  .mes .cell dl { gap: 8px 18px; }
+  .mes .cell dd { font-size: 22px; }
+  .mes .touches li, .mes .terms div, .mes .pair { grid-template-columns: minmax(0, 1fr); }
+  .mes .wiki .btn.tall { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .mes .choice { transition: none; } }
+.mes[data-theme='oscuro'] .cell { background: #192125; }
+
+
+/* Línea de tiempo de la portada: la barra de fases con un mando encima */
+.mes .cell-time { position: relative; margin: 0 0 6px; }
+.mes .cell-time .cell-bar { height: 16px; margin: 0; position: absolute; left: 0; right: 0; top: 14px; }
+.mes .cell-time .pre i { opacity: .55; }
+.mes .cell-time input { position: relative; display: block; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
+.mes .cell-time input::-webkit-slider-runnable-track { height: 44px; background: transparent; }
+.mes .cell-time input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 30px; margin-top: 7px; border-radius: 7px; border: 3px solid #0f1417; background: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.mes .cell-time input::-moz-range-track { background: transparent; }
+.mes .cell-time input::-moz-range-thumb { width: 8px; height: 24px; border-radius: 7px; border: 3px solid #0f1417; background: var(--ink); }
+.mes .cell-time input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+.mes .scene { max-height: max(230px, 48vh); }
+.mes .tour-part { display: block; font-size: 14px; font-weight: 600; opacity: .85; }
+@media (max-width: 620px) { .mes .tour-part { font-size: 12px; } }
+
+/* Tutorial: texto que entra, ventana de cierre */
+.mes .tour-text { animation: tour-in .35s ease-out; }
+@keyframes tour-in { from { opacity: 0; transform: translateY(8px); } }
+.mes .tour-rest { --load: #ff9f4a; --wait: #8d9aa2; --stop: #ff8379; --unload: #5aa9ff; }
+.mes .tour-rest li[data-tone='wait'] { --tone: var(--wait); }
+.mes .tour-rest li[data-tone='load'] { --tone: var(--load); }
+.mes .tour-rest li[data-tone='stop'] { --tone: var(--stop); }
+.mes .tour-rest li[data-tone='unload'] { --tone: var(--unload); }
+.mes .tour-card-back { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px; overflow: auto; background: rgba(9, 14, 16, .6); animation: tour-fade .25s; }
+.mes .tour-card { display: flex; flex-direction: column; align-items: center; gap: 8px; width: min(440px, 100%); padding: 24px 24px 20px; border-radius: 18px; background: var(--card); color: var(--ink); text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.4); animation: tour-rise .4s cubic-bezier(.2, .9, .3, 1.2); }
+.mes .tour-card h2 { margin: 0; font-size: 30px; font-weight: 700; line-height: 1.1; }
+.mes .tour-card p { margin: 0; font-size: 18px; }
+.mes .tour-card .btn { width: 100%; margin-top: 8px; }
+.mes .tour-check-big { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--green); color: var(--card); font-size: 30px; font-weight: 700; animation: tour-pop .6s .15s both; }
+.mes .tour-kicker { font-size: 14px; font-weight: 600; color: var(--green); }
+.mes .tour-rest { width: 100%; margin: 4px 0; padding: 0; list-style: none; }
+.mes .tour-rest li { display: grid; grid-template-columns: 108px 1fr 52px; align-items: center; gap: 8px; text-align: left; font-size: 15px; animation: tour-in .35s ease-out both; }
+.mes .tour-rest i { height: 12px; border-radius: 3px; background: var(--tone); }
+.mes .tour-rest b { text-align: right; }
+@keyframes tour-fade { from { opacity: 0; } }
+@keyframes tour-rise { from { opacity: 0; transform: translateY(26px) scale(.95); } }
+@media (prefers-reduced-motion: reduce) { .mes :is(.tour-text, .tour-card-back, .tour-card, .tour-check-big, .tour-rest li) { animation: none; } }
+
+/* Seguir aprendiendo y tutoriales de la wiki */
+.mes .topics, .mes .howto { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.mes .topics button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; text-align: left; }
+.mes .topics button:hover { border-color: var(--green); }
+.mes .topics b { display: block; font-size: 18px; }
+.mes .topics .sub { display: block; }
+.mes .topic-mark { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 2px solid var(--line); border-radius: 50%; font-weight: 700; }
+.mes .topics [data-done] .topic-mark { background: var(--green); border-color: var(--green); color: var(--card); }
+.mes .topic-size { flex: none; font-size: 14px; font-weight: 600; color: var(--sub); }
+.mes .howto { margin: 4px 0 16px; }
+.mes .howto li { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.mes .howto h3, .mes .howto p { margin: 0; }
+.mes .wiki .howto p { font-size: 15px; line-height: 1.4; }
+.mes .tour-card .btn.ghost { min-height: 52px; font-size: 17px; }
+.mes .modal-head[data-tour-on] { outline-offset: 6px; }
+.mes .nesting g[data-tour-on] { outline: none !important; }
+.mes .nesting g[data-tour-on] path { stroke: var(--green); stroke-width: 3; }
+@media (max-width: 620px) { .mes .topic-size { display: none; } .mes .howto li { flex-wrap: wrap; } }
+.mes .credits { padding-top: 28px; border-top: 1px solid var(--line); }
+.mes .credits b { margin-right: 8px; font-size: 18px; }
+.mes .credits a { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; }
+.mes .credits a:hover { border-color: var(--green); color: var(--green); }

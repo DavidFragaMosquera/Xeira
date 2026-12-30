@@ -1,0 +1,241 @@
+/* Un color por estado: borde inferior, letra y nombre del carro */
+.mes {
+  --bg: #eef1f2; --card: #ffffff; --ink: #12181b; --sub: #4a555b; --line: #cfd6da; --soft: #e7ebed;
+  --btn: #12181b; --btnink: #ffffff; --blue: #1b5fc4; --orange: #b85600; --green: #17753f; --red: #b3261e;
+  zoom: var(--z); box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 10px 14px;
+  height: calc(100vh / var(--z)); height: calc(100dvh / var(--z));
+  background: var(--bg); color: var(--ink); font: 400 16px/1.3 'IBM Plex Sans', system-ui, sans-serif;
+}
+.mes[data-theme='oscuro'] {
+  --bg: #101416; --card: #1a2023; --ink: #eef2f3; --sub: #a3aeb5; --line: #38434a; --soft: #283035;
+  --btn: #eef2f3; --btnink: #12181b; --blue: #5aa9ff; --orange: #ff9f4a; --green: #4fd08a; --red: #ff8379;
+  color-scheme: dark;
+}
+body.mes-body { overflow: auto; margin: 0; }
+.mes *, .mes *::before, .mes *::after { box-sizing: border-box; }
+.mes h1, .mes h2, .mes p { margin: 0; }
+.mes button { font: inherit; color: inherit; cursor: pointer; background: transparent; border: 0; padding: 0; }
+.mes button:disabled { cursor: default; opacity: .4; }
+.mes :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.mes .grow { flex: 1 1 0; min-width: 0; }
+.mes .sub { color: var(--sub); font-size: 15px; }
+.mes .nowrap { white-space: nowrap; }
+.mes .pad { padding: 16px 0; }
+.mes .start { align-self: flex-start; }
+.mes .row { display: flex; align-items: center; gap: 8px; }
+.mes .row.wrap { flex-wrap: wrap; }
+.mes .row.end { align-items: flex-end; }
+.mes .row.ruled { padding-top: 12px; border-top: 1px solid var(--line); }
+.mes .stack { display: flex; flex-direction: column; gap: 6px; }
+.mes .sr-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mes .urgent { display: inline-block; vertical-align: middle; padding: 1px 8px; border-radius: 5px; background: var(--red); color: var(--card); font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: normal; }
+
+/* Botones */
+.mes .btn { min-height: 48px; padding: 0 16px; border-radius: 8px; border: 1px solid transparent; font-weight: 600; }
+.mes .btn.solid { background: var(--btn); color: var(--btnink); font-weight: 700; }
+.mes .btn.ghost { border-color: var(--ink); }
+.mes .btn.soft-border { border-color: var(--line); background: var(--card); }
+.mes .btn.quiet { background: var(--soft); }
+.mes .btn.dashed { border: 1px dashed var(--sub); border-radius: 10px; }
+.mes .btn.chip { border-color: var(--line); }
+.mes .btn.chip[aria-pressed='true'] { background: var(--btn); border-color: var(--btn); color: var(--btnink); }
+.mes .btn.full { width: 100%; white-space: nowrap; padding: 0 8px; }
+.mes .btn.tall { min-height: 68px; font-size: 18px; border-radius: 10px; }
+.mes .btn.big { flex: 1 1 0; min-height: 68px; padding: 6px 14px; border-radius: 10px; font-size: 20px; line-height: 1.15; }
+.mes .linklike { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.mes .step { width: 54px; height: 54px; flex: none; border: 1px solid var(--ink); border-radius: 8px; font-size: 26px; }
+.mes .step.small { width: 44px; height: 44px; font-size: 20px; border-color: var(--line); }
+.mes .count { min-width: 30px; text-align: center; font-size: 22px; }
+.mes .input { min-height: 50px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 600 17px 'IBM Plex Sans', system-ui, sans-serif; }
+.mes .input.wide { display: block; width: 100%; margin-top: 8px; }
+
+/* Cabecera y pie */
+.mes header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+.mes header h1 { font-size: 17px; font-weight: 700; }
+.mes header h1 span, .mes .operator { color: var(--sub); font-weight: 500; }
+.mes nav { display: flex; gap: 4px; }
+.mes nav button { min-height: 48px; padding: 0 18px; border-bottom: 3px solid transparent; font-size: 17px; font-weight: 500; }
+.mes nav button[aria-current='page'] { border-bottom-color: var(--green); color: var(--green); font-weight: 700; }
+.mes .tag { padding: 3px 10px; border: 1px dashed var(--sub); border-radius: 6px; color: var(--sub); font-size: 14px; }
+.mes footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-height: 48px; padding: 0 2px; }
+.mes footer .grow { flex: 1 1 220px; }
+.mes footer b.grow { font-size: 17px; }
+.mes .banner { padding: 10px 14px; border: 2px solid var(--red); border-radius: 8px; font-weight: 600; }
+
+/* Menús y ventanas */
+.mes .pop-anchor { position: relative; }
+.mes .pop-anchor > .btn { position: relative; z-index: 4; }
+.mes .pop-back { position: fixed; inset: 0; z-index: 3; }
+.mes .pop { position: absolute; top: 54px; z-index: 4; width: 260px; padding: 6px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.mes .pop.right { right: 0; }
+.mes .pop.left { left: 0; }
+.mes .pop.menu { width: 320px; padding: 14px; display: flex; flex-direction: column; gap: 8px; max-height: 75vh; overflow: auto; }
+.mes .pop .btn.chip { padding: 0 6px; flex: 1 1 0; }
+.mes .pop-item { display: block; width: 100%; min-height: 50px; padding: 6px 12px !important; border-radius: 8px; text-align: left; }
+.mes .pop-item[aria-pressed='true'] { background: var(--soft); }
+.mes .pop-item span { display: block; color: var(--sub); font-size: 15px; }
+.mes .modal-back { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr); padding: 16px; background: rgba(8,11,13,.6); }
+.mes .modal { justify-self: center; width: 100%; max-width: 640px; max-height: 100%; overflow: auto; padding: 20px 22px; border-radius: 14px; background: var(--card); display: flex; flex-direction: column; gap: 14px; }
+.mes .modal.wide { max-width: 1120px; }
+.mes .modal:focus { outline: none; }
+.mes .modal h2 { font-size: 22px; font-weight: 700; }
+.mes .modal-head { display: flex; align-items: flex-start; gap: 16px; }
+.mes .split { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 20px; }
+.mes .split > svg { width: 100%; align-self: start; }
+.mes .ref { display: flex; align-items: center; gap: 6px; min-height: 50px; border-bottom: 1px solid var(--line); }
+.mes .ref > button:not(.step) { flex: 1; min-height: 48px; padding: 0 8px; border-radius: 6px; text-align: left; }
+.mes .ref > button[aria-pressed='true'] { background: var(--btn); color: var(--btnink); }
+.mes .ref > button span { opacity: .75; }
+.mes .prio b[data-urgent='true'] { color: var(--red); }
+.mes .prio { flex: 1 1 260px; font-size: 17px; }
+.mes .wide-label { flex: 1 1 320px; }
+.mes .pallet { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.mes .pallet .grow { flex: 1 1 200px; font-size: 18px; }
+.mes .warn { color: var(--red); font-weight: 600; max-width: 290px; }
+
+/* Nesting */
+.mes .nesting { display: block; }
+.mes .nesting .plate { fill: var(--bg); stroke: var(--sub); stroke-width: .8; }
+.mes .nesting .piece path { fill: var(--card); stroke: var(--ink); stroke-width: .8; }
+.mes .nesting .piece text { fill: var(--ink); font-size: 7px; font-weight: 700; pointer-events: none; }
+.mes .nesting .tappable { cursor: pointer; }
+.mes .nesting [data-on='pick'] path { fill: var(--btn); }
+.mes .nesting [data-on='pick'] text { fill: var(--btnink); }
+.mes .nesting [data-on='lost'] path { fill: var(--red); }
+.mes .nesting [data-on='lost'] text { fill: var(--card); }
+
+/* Distribución */
+.mes .body { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: clamp(344px,26%,356px) minmax(0,1fr); gap: 14px; }
+.mes .body[data-tab='times'] { grid-template-columns: minmax(0,1fr); }
+.mes .scroll { overflow-y: auto; min-height: 0; }
+.mes main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+/* Cola */
+.mes .queue { min-width: 0; border-radius: 12px; outline-offset: -3px; }
+.mes .queue[data-over='true'] { outline: 3px solid var(--blue); }
+.mes .section-head { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-bottom: 8px; }
+.mes .section-head h2 { margin-left: 2px; font-size: 18px; }
+.mes .section-head h2 span { font-weight: 500; color: var(--sub); }
+.mes .qcard { display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 0; border-radius: 10px; background: var(--card); }
+.mes .qcard[data-lifted='true'] { box-shadow: 0 0 0 2px var(--ink), 0 8px 20px rgba(0,0,0,.25); }
+.mes .qmain { display: block; width: 100%; min-height: 44px; text-align: left; }
+.mes .qmain b { font-size: 17px; }
+.mes .note { font-size: 15px; font-weight: 600; margin-top: 2px; }
+.mes .qstates { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+.mes .qstate { padding: 1px 8px; border-radius: 5px; background: var(--orange); color: var(--card); font-size: 14px; font-weight: 700; line-height: 1.5; }
+.mes .qstate[data-tone='cut'] { background: var(--green); }
+.mes .qstate[data-tone='unload'] { background: var(--blue); }
+.mes .qstate[data-tone='stop'] { background: var(--red); }
+.mes .bring { flex: none; padding: 0 12px; line-height: 1.1; }
+.mes .qinfo { flex: none; max-width: 72px; padding-right: 4px; text-align: right; color: var(--sub); font-size: 15px; }
+.mes .grip { flex: none; width: 34px; min-height: 52px; color: var(--sub); display: grid; place-items: center; cursor: grab !important; touch-action: none; user-select: none; -webkit-user-select: none; }
+
+/* Trabajos y tiempos */
+.mes .panel { flex-grow: 1; padding: 12px 18px; border-radius: 12px; background: var(--card); }
+.mes .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+.mes .search { flex: 1 1 170px; min-height: 48px; font-weight: 500; font-size: 16px; }
+.mes .table-wrap { position: relative; overflow-x: auto; }
+.mes .table { border-collapse: separate; border-spacing: 0; width: 100%; }
+.mes .table th, .mes .table td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.mes .table thead th { color: var(--sub); font-weight: 500; }
+.mes .table.jobs th button { font-weight: 700; white-space: nowrap; text-decoration-color: var(--sub); }
+.mes .table.jobs tr[data-lifted='true'] { background: var(--soft); }
+.mes .lead { font-size: 18px; flex: 1 1 320px !important; }
+.mes .timeline { position: relative; height: 14px; margin: 12px 0 18px; background: var(--soft); border-radius: 4px; overflow: hidden; }
+.mes .timeline div { position: absolute; top: 0; bottom: 0; border-right: 2px solid var(--card); background: var(--soft); }
+.mes .timeline [data-kind='corte'] { background: var(--green); }
+.mes .timeline [data-kind='parada'] { background: var(--red); }
+.mes .table.times { min-width: 860px; margin-bottom: 12px; }
+.mes .table.times th:first-child { width: 23%; }
+.mes .table.times tbody th { font-weight: 400; }
+.mes .table.times tbody th button, .mes .table.times tbody th div { display: block; width: 100%; min-height: 48px; text-align: left; }
+.mes .table.times tbody th div { min-height: 44px; padding-left: 62px; }
+.mes .times tr[data-level='0'] > * { background: var(--soft); }
+.mes .times tr[data-level='0'] .name, .mes .times tr[data-level='0'] .total { font-size: 18px; font-weight: 700; }
+.mes .times tr[data-level='0'] th button { padding-left: 10px; min-height: 52px; }
+.mes .times tr[data-level='1'] .name, .mes .times tr[data-level='1'] .total { font-weight: 600; }
+.mes .times tr[data-level='1'] th button { padding-left: 28px; }
+
+/* Puesto */
+.mes .stations { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.mes .place { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 66px; padding: 6px 8px 6px 14px; border-radius: 10px; background: var(--card); border-bottom: 4px solid transparent; }
+.mes .place[data-status='viene'] { border-bottom-color: var(--orange); }
+.mes .place .btn { padding: 0 12px; }
+.mes .cars { flex: 1 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.mes .car { --tone: var(--line); display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 16px 18px 18px; border-radius: 12px; background: var(--card); border-bottom: 8px solid var(--tone); }
+.mes .car[data-tone='load'] { --tone: var(--orange); }
+.mes .car[data-tone='cut'] { --tone: var(--green); }
+.mes .car[data-tone='unload'] { --tone: var(--blue); }
+.mes .car[data-tone='stop'] { --tone: var(--red); }
+.mes .car-head { display: flex; align-items: center; gap: 12px; }
+.mes .car-mark { width: 44px; height: 44px; flex: none; border-radius: 8px; display: grid; place-items: center; background: var(--tone); color: var(--card); font-size: 25px; font-weight: 700; }
+.mes .car[data-tone='rest'] .car-mark { background: var(--soft); color: var(--ink); }
+.mes .car-head h2 { flex: 1; min-width: 0; font-size: 24px; line-height: 1.1; color: var(--tone); }
+.mes .car[data-tone='rest'] h2 { color: var(--ink); }
+.mes .sheet-no { font-weight: 600; text-align: right; }
+.mes .cnc { font-size: 26px; font-weight: 700; line-height: 1.15; }
+.mes .car-note { margin-top: 4px; font-size: 18px; font-weight: 700; }
+.mes .nest-thumb { position: relative; flex: 1 1 110px; min-height: 100px; max-height: 330px; padding: 8px !important; border-radius: 10px; border: 1px solid var(--line) !important; background: var(--bg) !important; }
+.mes .nest-thumb svg { width: 100%; height: 100%; }
+.mes .nest-thumb span { position: absolute; right: 8px; bottom: 8px; padding: 4px 10px; border-radius: 6px; background: var(--card); font-size: 15px; font-weight: 600; }
+.mes .actions { display: flex; gap: 10px; min-height: 68px; margin-top: auto; }
+.mes .hint { align-self: center; font-size: 18px; color: var(--sub); }
+.mes .ask { font-size: 18px; margin-bottom: 6px; }
+.mes .free { display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
+.mes .option { display: flex; flex-direction: column; gap: 3px; width: 100%; min-height: 72px; padding: 10px 16px !important; border-radius: 10px; border: 1px solid var(--ink) !important; text-align: left; }
+.mes .option[data-urgent='true'] { border: 2px solid var(--red) !important; border-left-width: 8px !important; }
+.mes .option-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 19px; }
+.mes .option-note { font-weight: 700; }
+.mes .missing { min-height: 48px; text-align: left; }
+.mes .causes { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.mes .confirm { flex-grow: 1; display: flex; flex-direction: column; gap: 12px; }
+.mes .confirm .ask { margin: 0; }
+
+@media (max-width: 1250px) { .mes .operator { display: none; } }
+@media (max-width: 900px) {
+  .mes { height: auto; min-height: calc(100dvh / var(--z)); }
+  .mes .body { grid-template-columns: minmax(0,1fr); flex: none; }
+  .mes main { order: -1; overflow: visible; }
+  .mes .queue { overflow: visible; }
+}
+@media (max-width: 620px) {
+  .mes .stations, .mes .cars, .mes .split { grid-template-columns: minmax(0,1fr); }
+}
+
+.mes .plan-time { margin: 0; }
+
+/* La lista de trabajos se adapta al hueco que tiene, no al aparato: así «A la cola» se ve siempre,
+   también con la letra grande. Con poco sitio, cada trabajo es una tarjeta. */
+.mes .jobs-panel { container-type: inline-size; }
+@container (max-width: 860px) {
+  .mes .table.jobs, .mes .table.jobs tbody { display: block; }
+  .mes .table.jobs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mes .table.jobs tr { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-height: 76px; padding: 10px 108px 10px 42px; border-bottom: 1px solid var(--line); align-content: center; }
+  .mes .table.jobs tbody :is(th, td) { padding: 0; border: 0; }
+  .mes .table.jobs .j-grip, .mes .table.jobs .j-add { position: absolute; top: 50%; transform: translateY(-50%); }
+  .mes .table.jobs .j-grip { left: 0; }
+  .mes .table.jobs .j-add { right: 5px; }
+  .mes .table.jobs .btn.full { padding: 0 12px; }
+  .mes .table.jobs .j-id { font-size: 17px; }
+  .mes .table.jobs .j-id button { min-height: 32px; }
+  .mes .table.jobs .j-ped { flex: 1 1 calc(100% - 130px); color: var(--sub); }
+  .mes .table.jobs .j-mat .sub { display: inline; margin-left: 8px; }
+  .mes .table.jobs .j-qty::after { content: ' ' attr(data-unit); }
+  .mes .table.jobs .j-time { white-space: nowrap; }
+  .mes .table.jobs .j-time .sub { display: none; }
+  .mes .table.jobs .j-note { flex: 1 1 100%; }
+}
+/* Las medidas y la referencia de chapa siguen en la ficha, y la referencia también en el buscador */
+@container (max-width: 480px) {
+  .mes .table.jobs tr { padding-left: 38px; padding-right: 100px; }
+  .mes .table.jobs .j-plate, .mes .table.jobs .j-mat .sub { display: none; }
+  .mes .table.jobs .btn.full { padding: 0 9px; }
+}
+@media (max-width: 620px) {
+  .mes footer .grow { flex-basis: 100%; }
+  /* «Ordenar» se abre pegado al borde del panel para no salirse de la pantalla */
+  .mes .filters { position: relative; }
+  .mes .filters .pop-anchor { position: static; }
+  .mes .filters .pop { left: auto; right: 0; top: auto; margin-top: 4px; }
+}
+@media (max-width: 400px) { .mes .car-head { gap: 10px; } .mes .car-head h2 { font-size: 20px; } }
