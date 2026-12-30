@@ -7,6 +7,8 @@ con un toque por fase, mide todo el ciclo de una chapa, no solo el inicio y el f
 
 ![Portada: la célula en marcha y el reparto de los 31 minutos de una chapa](docs/img/portada.png)
 
+**[Probar la demo](https://xeira-one.vercel.app/)**: no hace falta registrarse y puedes tocarlo todo.
+
 ## Qué resuelve
 
 Traer la chapa, cargarla, resolver una parada, descargarla: ese trabajo casi nunca queda apuntado. Xeira lo registra
